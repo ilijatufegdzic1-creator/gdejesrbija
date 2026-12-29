@@ -2,7 +2,9 @@
 // a kasnije samo za liste koje su u međuvremenu dodate ili skinute sa čekanja.
 import { PODACI, citaj, citajSnimak, upisi, upisiSnimak, upisiNultu } from './podaci.mjs';
 
-const danas = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Belgrade' }).format(new Date());
+// --proba glumi 1. januar 2027. Koristi je samo na posebnoj grani, nikad na main.
+const danas = process.argv.includes('--proba') ? '2027-01-01'
+  : new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Belgrade' }).format(new Date());
 try {
   const { P, S, nove } = upisiNultu(citaj(PODACI), citajSnimak(), danas);
   if (nove.length) { upisi(P); upisiSnimak(S); }

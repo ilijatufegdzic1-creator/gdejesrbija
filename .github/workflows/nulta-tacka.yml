@@ -1,0 +1,49 @@
+name: Nulta tačka
+
+on:
+  schedule:
+    # Vreme je UTC. Prvi pokušaj je 1. januara u 00:05 po Beogradu, ostali su rezerva.
+    - cron: '5 23 31 12 *'
+    - cron: '25 0,3,7,11 1 1 *'
+  workflow_dispatch:
+    inputs:
+      proba:
+        description: Proba na posebnoj grani, bez izmene sajta
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: nulta-tacka
+
+jobs:
+  upis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROBA: ${{ inputs.proba == true }}
+      GRANA: ${{ inputs.proba == true && 'proba-nulta-tacka' || 'main' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Upiši nultu tačku
+        run: |
+          if [ "$PROBA" = true ]; then node scripts/nulta-tacka.mjs --proba; else node scripts/nulta-tacka.mjs; fi
+      - name: Proveri podatke
+        run: |
+          node --test scripts/provera.test.mjs
+          node scripts/proveri.mjs
+      - name: Sačuvaj i objavi
+        run: |
+          git add site/podaci.json nulta-tacka.json
+          if git diff --cached --quiet; then echo "Nema novih lista za upis."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Upisana nulta tačka"
+          if [ "$PROBA" = true ]; then git push --force origin "HEAD:refs/heads/$GRANA"; else git push origin HEAD:main; fi
+          gh workflow run objava.yml --ref "$GRANA"

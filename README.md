@@ -22,7 +22,7 @@ Sajt [gdejesrbija.rs](https://gdejesrbija.rs). Svaka izmena u grani `main` se pr
 
 1. U `site/podaci.json` promeni `rank`, `total`, `value`, `when` i po potrebi `prev`.
 2. U `meta.provereno` upiši datum provere izvora.
-3. Ako je lista nova ili je skinuta sa čekanja, pokreni `node scripts/nulta-tacka.mjs` (posle 1. 1. 2027).
+3. Posle 1. 1. 2027: ako je lista nova ili je skinuta sa čekanja, pokreni `node scripts/nulta-tacka.mjs`.
 4. Pokreni `node scripts/proveri.mjs`, pa pošalji izmenu u `main`.
 
 Polja `base`, `baseLabel`, `baseDate` i `frozen` ne menjaj ručno. Provera zaustavlja objavu ako se promene.
@@ -31,7 +31,10 @@ Red sa `"hold": true` je na čekanju: stranica prikazuje naziv bez ranga. Rang i
 
 ## Nulta tačka
 
-`node scripts/nulta-tacka.mjs` se pokreće 1. januara 2027, pa se izmena pošalje u `main`. Pre tog datuma skripta odbija da radi.
+GitHub je upisuje sam 1. januara 2027. odmah posle ponoći (`.github/workflows/nulta-tacka.yml`), uz nekoliko rezervnih pokušaja istog dana. Pre tog datuma skripta odbija da radi, a ponovljeno pokretanje ne menja već upisane vrednosti.
+
+- Ručno pokretanje: **Actions → Nulta tačka → Run workflow**.
+- Proba: isto, uz uključeno polje `proba`. Rezultat ide na granu `proba-nulta-tacka`, a sajt se ne menja.
 
 ## Lokalni pregled
 
