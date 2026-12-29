@@ -1,5 +1,5 @@
 {
-"meta": {"baseline":"1. 1. 2027.","frozen":false,"provereno":"29. decembra 2026. (135 od 136 lista)."},
+"meta": {"baseline":"1. 1. 2027.","frozen":false,"provereno":"29. decembra 2026."},
 "liste": [
 {"id":"bdp","cat":"ekonomija","name":"BDP (nominalni)","value":"101,55 mlrd. $","rank":75,"total":198,"top":"najveća ekonomija","better":"top","source":"Svetska banka, WDI","when":"podaci za 2025.","url":"https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=RS","tier":"calc"},
 {"id":"bdp-pc","cat":"ekonomija","name":"BDP po glavi stanovnika","value":"15.504 $","rank":75,"total":198,"top":"najviši BDP po stanovniku","better":"top","source":"Svetska banka, WDI","when":"podaci za 2025.","url":"https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=RS","tier":"calc"},

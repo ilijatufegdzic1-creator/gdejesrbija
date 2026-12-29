@@ -38,12 +38,12 @@ test('stari predlog ne vraća noviju izmenu, a nestali red ne briše listu', () 
   assert.equal(spoji({ sada: P(s), osnova: P(o), predlog: P(lista({ id: 'b' })), danas: '2027-01-04' }).P.liste.length, 1);
 });
 
-test('datum provere se menja tek kada je provereno 80% lista, uz tačan broj', () => {
+test('datum provere se menja tek kada je provereno 80% lista', () => {
   assert.equal(radi(lista(), lista(), { izvestaj: { provereno: ['a'] } }).P.meta.provereno, '4. januara 2027.');
   assert.equal(radi(lista(), lista()).P.meta.provereno, '27. decembra 2026.');
   const l = ['a', 'b', 'c', 'd', 'e'].map(id => lista({ id }));
   const uz = n => spoji({ sada: P(...l), osnova: P(...l), predlog: P(...l), izvestaj: { provereno: ['a', 'b', 'c', 'd', 'e'].slice(0, n) }, danas: '2027-01-04' }).P.meta.provereno;
-  assert.equal(uz(4), '4. januara 2027. (4 od 5 lista).');
+  assert.equal(uz(4), '4. januara 2027.');
   assert.equal(uz(3), '27. decembra 2026.');
 });
 
