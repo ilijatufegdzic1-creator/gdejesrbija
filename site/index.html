@@ -115,8 +115,17 @@ h1{font-size:clamp(3.6rem,17vw,7.5rem);line-height:.86;margin:6px 0 14px -2px;le
 
 <style>
 .tools{padding-top:40px}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px 8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.traka{position:relative;margin:14px -16px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px}
+.chips::-webkit-scrollbar{height:6px}
+.chips::-webkit-scrollbar-track{background:var(--line);border-radius:3px;margin:0 16px}
+.chips::-webkit-scrollbar-thumb{background:var(--none);border-radius:3px}
+@supports not selector(::-webkit-scrollbar){.chips{scrollbar-width:thin;scrollbar-color:var(--none) var(--line)}}
+.chips.vuce,.chips.vuce button{cursor:grabbing;user-select:none}
+.strelica{position:absolute;top:0;z-index:1;width:56px;height:42px;padding:0;border:0;cursor:pointer;font-size:1.7rem;line-height:1}
+.strelica[hidden]{display:none}
+.strelica.levo{left:0;box-shadow:-1px 0 var(--paper);padding-left:14px;text-align:left;background:linear-gradient(to right,var(--paper) 58%,transparent)}
+.strelica.desno{right:0;box-shadow:1px 0 var(--paper);padding-right:14px;text-align:right;background:linear-gradient(to left,var(--paper) 58%,transparent)}
 .chips button{flex:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:.92rem;font-weight:500}
 .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .fields{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
@@ -127,7 +136,11 @@ h1{font-size:clamp(3.6rem,17vw,7.5rem);line-height:.86;margin:6px 0 14px -2px;le
 </style>
 <section class="tools wrap" aria-labelledby="h-list">
   <h2 id="h-list">Sve liste</h2>
-  <div class="chips" id="chips" role="group" aria-label="Oblast"></div>
+  <div class="traka">
+    <button class="strelica levo" id="chips-levo" type="button" tabindex="-1" aria-hidden="true" hidden>‹</button>
+    <div class="chips" id="chips" role="group" aria-label="Oblast"></div>
+    <button class="strelica desno" id="chips-desno" type="button" tabindex="-1" aria-hidden="true" hidden>›</button>
+  </div>
   <div class="fields">
     <div><label for="q">Pretraga</label><input id="q" type="search" placeholder="npr. košarka, dug, PISA" autocomplete="off"></div>
     <div><label for="sort">Redosled</label><select id="sort"><option value="oblast">Po oblasti</option><option value="najbolji">Od najboljeg plasmana</option><option value="najslabiji">Od najslabijeg plasmana</option></select></div>
@@ -287,6 +300,7 @@ function view() {
   $('list').innerHTML = L.length ? html : '<p class="empty">Nema liste za taj pojam. Obriši pretragu ili izaberi drugu oblast.</p>';
   $('count').textContent = `Prikazano ${L.length} od ${D.length} ${odLista(D.length)}. Na čekanju: ${HOLD.length}.`;
   for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.cat === state.cat);
+  if (view.cat !== state.cat) { view.cat = state.cat; uVidnoPolje($('chips').querySelector('[aria-pressed="true"]')); }
   $('q').value = state.q; $('sort').value = state.sort;
 }
 
@@ -328,6 +342,38 @@ function summary() {
   $('worst').innerHTML = byFav.slice(-5).reverse().map(li).join('');
 }
 
+// Red sa oblastima: strelice, povlačenje mišem i dovođenje izabrane oblasti u vidno polje.
+const klizi = (el, levo) => el.scrollBy({left: levo, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+function pomeranje(red, levo, desno) {
+  const stanje = () => {
+    levo.hidden = red.scrollLeft < 4;
+    desno.hidden = red.scrollLeft > red.scrollWidth - red.clientWidth - 4;
+  };
+  levo.addEventListener('click', () => klizi(red, -red.clientWidth * .7));
+  desno.addEventListener('click', () => klizi(red, red.clientWidth * .7));
+  red.addEventListener('scroll', stanje, {passive: true});
+  new ResizeObserver(stanje).observe(red);
+  document.fonts?.ready.then(stanje);
+  let x = null, od = 0, vuce = false;
+  red.addEventListener('pointerdown', e => {
+    vuce = false;
+    if (e.pointerType === 'mouse' && e.button === 0 && e.target !== red) { x = e.clientX; od = red.scrollLeft; }
+  });
+  addEventListener('pointermove', e => {
+    if (x === null) return;
+    if (!vuce && Math.abs(e.clientX - x) > 5) { vuce = true; red.classList.add('vuce'); }
+    if (vuce) red.scrollLeft = od - (e.clientX - x);
+  });
+  const kraj = () => { x = null; red.classList.remove('vuce'); };
+  addEventListener('pointerup', kraj); addEventListener('pointercancel', kraj);
+  red.addEventListener('click', e => { if (vuce) { e.stopImmediatePropagation(); vuce = false; } }, true);
+  stanje();
+}
+function uVidnoPolje(dugme) {
+  const r = dugme.parentElement.getBoundingClientRect(), b = dugme.getBoundingClientRect();
+  if (b.left < r.left + 56 || b.right > r.right - 56) klizi(dugme.parentElement, b.left + b.width / 2 - r.left - r.width / 2);
+}
+
 function start() {
   if (META.provereno) $('provereno').textContent = `Izvori provereni ${META.provereno} Svaki red nosi oznaku izvora.`;
   $('tier').addEventListener('change', e => { state.tier = e.target.value; view(); });
@@ -335,6 +381,7 @@ function start() {
   const fromHash = () => { const h = location.hash.slice(1); return CATS.some(c => c[0] === h) ? h : 'sve'; };
   state.cat = fromHash();
   $('chips').innerHTML = CATS.map(([id, name]) => `<button type="button" data-cat="${id}" aria-pressed="false">${name}</button>`).join('');
+  pomeranje($('chips'), $('chips-levo'), $('chips-desno'));
   $('chips').addEventListener('click', e => {
     const id = e.target.dataset.cat; if (!id) return;
     state.cat = id;
