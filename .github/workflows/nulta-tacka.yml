@@ -36,7 +36,7 @@ jobs:
           if [ "$PROBA" = true ]; then node scripts/nulta-tacka.mjs --proba; else node scripts/nulta-tacka.mjs; fi
       - name: Proveri podatke
         run: |
-          node --test scripts/provera.test.mjs
+          node --test scripts/provera.test.mjs scripts/azuriranje.test.mjs
           node scripts/proveri.mjs
       - name: Sačuvaj i objavi
         run: |

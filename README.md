@@ -29,12 +29,17 @@ Posle prenosa repozitorijuma na drugi nalog upiši novu adresu. Fajl obrisan iz 
 
 ## Sedmično ažuriranje
 
-1. U `site/podaci.json` promeni `rank`, `total`, `value`, `when` i po potrebi `prev`.
-2. U `meta.provereno` upiši datum provere izvora.
-3. Posle 1. 1. 2027: ako je lista nova ili je skinuta sa čekanja, pokreni `node scripts/nulta-tacka.mjs`.
-4. Pokreni `node scripts/proveri.mjs`, pa pošalji izmenu u `main`.
+Ponedeljkom, bez ručnog odobravanja:
 
-Polja `base`, `baseLabel`, `baseDate` i `frozen` ne menjaj ručno. Provera zaustavlja objavu ako se promene.
+1. GitHub preračunava 44 liste iz baze Svetske banke (`scripts/svetska-banka.mjs`).
+2. Claude u oblaku čita ostale izvore po uputstvu iz `AZURIRANJE.md` i šalje predlog na granu `claude/azuriranje-...`.
+3. `scripts/azuriranje.mjs` pušta samo ispravne izmene u `main`, pa one izlaze na sajt.
+
+Zaštita: menjaju se samo rang i podaci uz njega, link mora da ostane na sajtu istog izdavača, a stariji podatak ne može da zameni noviji. Velika promena ranga (više od 10 mesta i 15% liste) objavljuje se tek kada je potvrdi i sledeće čitanje; do tada je u `na-proveri.json`.
+
+Spisak izmena je u opisu svake izmene na GitHub-u. `provere.json` čuva kada je koja lista poslednji put proverena. Datum „Izvori provereni“ na sajtu menja se kada je u poslednjih 7 dana provereno bar 90% prikazanih lista.
+
+Ručna izmena: promeni `site/podaci.json` i pošalji u `main`. Ako je lista nova ili je skinuta sa čekanja, posle 1. 1. 2027. pokreni i `node scripts/nulta-tacka.mjs`. Polja `base`, `baseLabel`, `baseDate` i `frozen` ne menjaj; provera zaustavlja objavu ako se promene.
 
 Red sa `"hold": true` je na čekanju: stranica prikazuje naziv bez ranga. Rang ipak stoji u fajlu, koji je javan.
 

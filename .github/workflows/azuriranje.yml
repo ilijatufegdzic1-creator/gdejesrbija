@@ -1,0 +1,65 @@
+name: Ažuriranje podataka
+
+# Ponedeljkom se rangovi iz baze Svetske banke preračunavaju skriptom.
+# Ostale izvore čita Claude i šalje predlog na granu claude/azuriranje-...
+# U oba slučaja scripts/azuriranje.mjs pušta samo ispravne izmene.
+
+on:
+  schedule:
+    - cron: '20 4 * * 1' # UTC
+  push:
+    branches: ['claude/azuriranje*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: azuriranje
+
+jobs:
+  azuriranje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GRANA: ${{ github.ref_name }}
+    steps:
+      # Uvek se koriste skripte sa grane main; sa predloga se uzimaju samo podaci.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Preračunaj podatke Svetske banke
+        if: github.event_name != 'push'
+        run: |
+          cp site/podaci.json "$RUNNER_TEMP/osnova.json"
+          node scripts/svetska-banka.mjs "$RUNNER_TEMP/predlog.json" "$RUNNER_TEMP/izvestaj.json"
+      - name: Uzmi predlog
+        if: github.event_name == 'push'
+        run: |
+          git fetch -q origin "refs/heads/$GRANA"
+          predlog=$(git rev-parse FETCH_HEAD)
+          git show "$(git merge-base HEAD "$predlog"):site/podaci.json" > "$RUNNER_TEMP/osnova.json"
+          git show "$predlog:site/podaci.json" > "$RUNNER_TEMP/predlog.json"
+          git show "$predlog:izvestaj.json" > "$RUNNER_TEMP/izvestaj.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/izvestaj.json"
+      - name: Pusti ispravne izmene
+        run: |
+          node scripts/azuriranje.mjs "$RUNNER_TEMP/predlog.json" "$RUNNER_TEMP/osnova.json" "$RUNNER_TEMP/izvestaj.json" "$RUNNER_TEMP/opis.txt"
+          cat "$RUNNER_TEMP/opis.txt" >> "$GITHUB_STEP_SUMMARY"
+          node --test scripts/provera.test.mjs scripts/azuriranje.test.mjs
+          node scripts/proveri.mjs
+      - name: Sačuvaj i objavi
+        run: |
+          git add site/podaci.json na-proveri.json provere.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -F "$RUNNER_TEMP/opis.txt"
+            git push origin HEAD:main
+            gh workflow run objava.yml --ref main
+          fi
+      - name: Obriši obrađen predlog
+        if: github.event_name == 'push'
+        run: git push origin --delete "refs/heads/$GRANA"
