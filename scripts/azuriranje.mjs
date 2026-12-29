@@ -62,7 +62,8 @@ export function spoji({ sada, osnova, predlog, cekaonica = {}, provere = {}, izv
   });
   const meta = { ...sada.meta }, vidljive = liste.filter(d => !d.hold);
   const sveze = vidljive.filter(d => pr[d.id] && dana(pr[d.id], danas) <= 7).length;
-  if (sveze >= 0.9 * vidljive.length) { const [g, m, d] = danas.split('-').map(Number); meta.provereno = `${d}. ${MESECI[m - 1]} ${g}.`; }
+  // Neki izdavači ne dozvoljavaju automatsko čitanje, pa uz datum piše i koliko je lista provereno.
+  if (sveze >= 0.8 * vidljive.length) { const [g, m, d] = danas.split('-').map(Number); meta.provereno = `${d}. ${MESECI[m - 1]} ${g}.` + (sveze < vidljive.length ? ` (${sveze} od ${vidljive.length} lista).` : ''); }
   return { P: { meta, liste }, cekaonica: c, provere: pr, sveze, vidljive: vidljive.length, ...r };
 }
 

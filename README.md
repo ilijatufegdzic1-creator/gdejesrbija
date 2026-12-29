@@ -37,7 +37,7 @@ Ponedeljkom, bez ručnog odobravanja:
 
 Zaštita: menjaju se samo rang i podaci uz njega, link mora da ostane na sajtu istog izdavača, a stariji podatak ne može da zameni noviji. Velika promena ranga (više od 10 mesta i 15% liste) objavljuje se tek kada je potvrdi i sledeće čitanje; do tada je u `na-proveri.json`.
 
-Spisak izmena je u opisu svake izmene na GitHub-u. `provere.json` čuva kada je koja lista poslednji put proverena. Datum „Izvori provereni“ na sajtu menja se kada je u poslednjih 7 dana provereno bar 90% prikazanih lista.
+Spisak izmena je u opisu svake izmene na GitHub-u. `provere.json` čuva kada je koja lista poslednji put proverena. Datum „Izvori provereni“ na sajtu menja se kada je u poslednjih 7 dana provereno bar 80% prikazanih lista, a pored datuma piše tačan broj. Neki izdavači (FIBA, OECD, ATP, Volleyball World i drugi) ne dozvoljavaju automatsko čitanje; te liste treba povremeno proveriti ručno. Spisak je u opisu svake izmene.
 
 Claude u oblaku radi u okruženju kome mora da bude dozvoljen pristup sajtovima izdavača (**Network access → Limited → Allowed domains**). Kada se doda lista sa novog sajta, dodaj i njegov domen:
 

@@ -16,6 +16,18 @@ Cilj: za svaku prikazanu listu proveriti da li izvor ima novi rang Srbije i upis
 
 Granu pošalji i kada nema izmena, da bi se zabeležilo šta je provereno.
 
+## Direktni izvori
+
+Ove adrese su javne i vode ih isti izdavači. Koristi ih za čitanje, a `url` u podacima ne menjaj.
+
+- `pasos`: `https://api.henleypassportindex.com/api/v3/countries`, red sa `code` = `RS`, u `data` najnovija godina: `rank` i `visa_free_count` (broj destinacija u `value`).
+- `lpi`: `https://api.worldbank.org/v2/country/SRB/indicator/LP.LPI.OVRL.XQ?format=json`. Godina 2022 je izdanje 2023. Dok nema novije godine, podatak je nepromenjen i proveren. Kada se pojavi novija, rang uzmi iz izveštaja, jer u ovoj bazi nedostaje jedna zemlja.
+- MMF: `https://www.imf.org/external/datamapper/api/v1/OZNAKA`, gde je `OZNAKA` deo iz `url` pre `@`.
+- `hdi`: tabele na `https://hdr.undp.org/data-center/documentation-and-downloads`.
+- `sreca`: Excel tabela uz izveštaj na `https://files.worldhappiness.report/`.
+
+Ako sajt vrati 403 ili traži proveru da nisi robot, ne pokušavaj zaobilazno. Upiši ga u `nedostupno`.
+
 ## Pravila za podatke
 
 - Smeš da menjaš samo `rank`, `total`, `value`, `when`, `url`, `rankLabel`, `note` i `data`. Sve ostalo, uključujući `prev`, `base` i `meta`, sistem vodi sam.
