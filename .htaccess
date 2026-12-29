@@ -1,0 +1,36 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType application/json .json
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+
+# Jedna adresa: https://gdejesrbija.rs (važi za http, www i gdjejesrbija.rs).
+# /.well-known/ se ne preusmerava jer ga cPanel koristi za obnovu HTTPS sertifikata.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^gdejesrbija\.rs$ [NC]
+RewriteRule ^ https://gdejesrbija.rs%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+# Stranica i podaci se uvek proveravaju, pa se izmena vidi odmah.
+<FilesMatch "\.(html|json|css|txt|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.woff2$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(png|svg|ico)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/json image/svg+xml application/xml
+</IfModule>

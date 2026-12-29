@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gde je Srbija?</title>
+<meta name="description" content="Mesto Srbije na svetskim rang listama: ekonomija, društvo, zdravlje, obrazovanje, bezbednost, sport i još sedam oblasti. Uz svaki rang stoje izvor i datum.">
+<link rel="canonical" href="https://gdejesrbija.rs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gde je Srbija?">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:url" content="https://gdejesrbija.rs/">
+<meta property="og:title" content="Gde je Srbija?">
+<meta property="og:description" content="Mesto Srbije na svetskim rang listama: ekonomija, društvo, zdravlje, obrazovanje, bezbednost, sport i još sedam oblasti. Uz svaki rang stoje izvor i datum.">
+<meta property="og:image" content="https://gdejesrbija.rs/deljenje.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gde je Srbija? Srbija na svetskim listama.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/golos-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/podaci.json" as="fetch" type="application/json" crossorigin>
+<link rel="stylesheet" href="/fonts/fontovi.css">
+<style>
+:root{/* Plan: tabela jedne države. Krupan zbijen broj ranga levo, tanka skala 1…N desno; mala trobojka je jedini ukras. */
+--paper:#f3f5f8;--card:#fff;--ink:#0d1a2b;--muted:#566275;--line:#d8dee6;--accent:#0c4076;--red:#c6363c;--good:#0aac23;--mid:#fbb315;--bad:#dc3c3d;--none:#8a95a5;
+--display:"Archivo","Arial Narrow",Arial,sans-serif;--body:"Golos Text","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e141c;--card:#171d26;--ink:#e9eef4;--muted:#9ba8b9;--line:#2b3442;--accent:#8fbcf0;--red:#e0595e;--none:#77849a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e141c;--card:#171d26;--ink:#e9eef4;--muted:#9ba8b9;--line:#2b3442;--accent:#8fbcf0;--red:#e0595e;--none:#77849a;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+h1,h2{font-family:var(--display);font-stretch:68%;font-weight:800;text-transform:uppercase;line-height:1;text-wrap:balance}
+h2{font-size:1.7rem;letter-spacing:.01em}
+a{color:var(--accent)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--display);font-stretch:62%;font-weight:700;font-variant-numeric:tabular-nums;line-height:.9}
+.dot{display:inline-block;width:10px;height:10px;flex:none;background:var(--none)}
+.dot.good{background:var(--good);border-radius:50%}.dot.mid{background:var(--mid);transform:rotate(45deg) scale(.86)}.dot.bad{background:var(--bad)}.dot.none{background:none;border:2px solid var(--none);border-radius:50%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-top:28px;padding-bottom:8px}
+.flag{display:grid;width:44px;border:1px solid var(--line)}
+.flag i{height:5px}.flag i:nth-child(1){background:var(--red)}.flag i:nth-child(2){background:#0c4076}.flag i:nth-child(3){background:#fff}
+.kicker{margin-top:14px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+h1{font-size:clamp(3.6rem,17vw,7.5rem);line-height:.86;margin:6px 0 14px -2px;letter-spacing:-.005em}
+.lede{max-width:60ch;font-size:1.06rem}
+.stamp{margin-top:10px;font-size:.86rem;color:var(--muted)}
+</style>
+<header class="hero wrap">
+  <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="kicker">Srbija na svetskim listama</p>
+  <h1>Gde je Srbija?</h1>
+  <p class="lede" id="lede">Mesto Srbije na svetskim listama iz ekonomije, društva, zdravlja, obrazovanja i sporta. Uz svaki rang stoje izvor i datum.</p>
+  <p class="stamp" id="provereno">Svaki red nosi oznaku izvora.</p>
+  <p class="stamp" id="base-note">Nulta tačka: 1. januar 2027. Od tog dana meri se napredak ili nazadovanje na svakoj listi.</p>
+</header>
+
+<style>
+.scale{padding-top:30px}
+.sub{color:var(--muted);font-size:.92rem;margin-top:6px;max-width:62ch}
+.plot{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 14px 12px}
+.strip{position:relative;height:58px;margin:0 7px;border-bottom:1px solid var(--muted);
+ background:linear-gradient(var(--line),var(--line)) 33.333% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 66.667% 0/1px 100% no-repeat}
+.tk{position:absolute;bottom:0;width:16px;height:100%;margin-left:-8px;padding:0;border:0;background:none;cursor:pointer}
+.tk::after{content:"";position:absolute;left:7px;bottom:0;width:2px;height:30px;background:var(--ink);opacity:.5;border-radius:1px 1px 0 0}
+.tk:hover::after,.tk.on::after{height:100%;width:3px;left:6.5px;background:var(--accent);opacity:1}
+.axis{display:flex;justify-content:space-between;margin:5px 7px 0;font-size:.76rem;color:var(--muted)}
+.thirds{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 7px 0;gap:8px}
+.thirds b{display:block;font-size:2.5rem}
+.thirds span{display:flex;gap:6px;align-items:center;font-size:.8rem;line-height:1.2;margin-top:5px}
+.pick{margin-top:10px;min-height:2.6em;font-size:.92rem}
+.pick button{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+</style>
+<section class="scale wrap" aria-labelledby="h-scale">
+  <h2 id="h-scale">Sve liste na jednoj skali</h2>
+  <p class="sub">Svaka crtica je jedna lista. Što je crtica više desno, plasman Srbije je povoljniji. Dodirni crticu za naziv liste.</p>
+  <div class="plot">
+    <div class="strip" id="strip"></div>
+    <div class="axis" aria-hidden="true"><span>nepovoljniji kraj</span><span>povoljniji kraj</span></div>
+    <div class="thirds">
+      <div><b class="num" id="n-bad">0</b><span><i class="dot bad" aria-hidden="true"></i>Nepovoljna trećina</span></div>
+      <div><b class="num" id="n-mid">0</b><span><i class="dot mid" aria-hidden="true"></i>Sredina liste</span></div>
+      <div><b class="num" id="n-good">0</b><span><i class="dot good" aria-hidden="true"></i>Povoljna trećina</span></div>
+    </div>
+  </div>
+  <p class="pick" id="pick" aria-live="polite">Broj ispod skale pokazuje koliko lista pada u svaku trećinu.</p>
+</section>
+
+<style>
+.ext{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;padding-top:34px}
+.ext ol{margin-top:10px;border-top:2px solid var(--ink)}
+.ext button{display:grid;grid-template-columns:4.3rem 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer}
+.ext button b{font-size:1.9rem}
+.ext button span{font-weight:600;line-height:1.25}
+.ext button em{display:block;font-style:normal;font-weight:400;font-size:.78rem;color:var(--muted);margin-top:1px}
+.ext button small{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.ext button:hover span{color:var(--accent)}
+</style>
+<section class="ext wrap">
+  <div><h2>Najbolji plasmani</h2><ol id="best"></ol></div>
+  <div><h2>Najslabiji plasmani</h2><ol id="worst"></ol></div>
+</section>
+
+<style>
+.tools{padding-top:40px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:.92rem;font-weight:500}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fields{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media (min-width:560px){.fields{grid-template-columns:1fr 260px}}
+.fields label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:3px}
+.fields input,.fields select{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.count{margin-top:10px;font-size:.86rem;color:var(--muted)}
+</style>
+<section class="tools wrap" aria-labelledby="h-list">
+  <h2 id="h-list">Sve liste</h2>
+  <div class="chips" id="chips" role="group" aria-label="Oblast"></div>
+  <div class="fields">
+    <div><label for="q">Pretraga</label><input id="q" type="search" placeholder="npr. košarka, dug, PISA" autocomplete="off"></div>
+    <div><label for="sort">Redosled</label><select id="sort"><option value="oblast">Po oblasti</option><option value="najbolji">Od najboljeg plasmana</option><option value="najslabiji">Od najslabijeg plasmana</option></select></div>
+    <div><label for="tier">Izvor</label><select id="tier"><option value="svi">Svi izvori</option><option value="izd">Izdavač liste</option><option value="calc">Izračunat rang</option><option value="via">Institucija-posrednik</option></select></div>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+
+<style>
+.grp{margin-top:30px;padding-bottom:7px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.grp h3{font-family:var(--display);font-stretch:68%;font-weight:800;text-transform:uppercase;font-size:1.35rem;line-height:1.05}
+.grp span{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.row{display:grid;grid-template-columns:4.9rem minmax(0,1fr);gap:12px;padding:16px 0 15px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.row.flash{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.rk b{display:block;font-size:3.1rem}
+.rk b.long{font-size:1.5rem;line-height:1.1;padding-top:6px}
+.rk span{display:block;margin-top:5px;font-size:.78rem;color:var(--muted)}
+.row h4{font-size:1.05rem;font-weight:700;line-height:1.25}
+.val{color:var(--muted);font-size:.93rem;margin-top:1px}
+.track{position:relative;height:4px;margin:13px 6px 0;background:var(--line);border-radius:2px}
+.track i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--none);box-shadow:0 0 0 2px var(--paper),0 0 0 3px color-mix(in srgb,var(--ink) 35%,transparent)}
+.good .track i{background:var(--good)}.mid .track i{background:var(--mid)}.bad .track i{background:var(--bad)}
+.ends{display:flex;justify-content:space-between;margin-top:5px;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.84rem}
+.tags span{display:inline-flex;gap:6px;align-items:center}
+.pill{font-weight:600}
+.tier{font-size:.72rem;line-height:1.5;padding:0 8px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;color:var(--muted);white-space:nowrap}
+.chg i{font-style:normal;font-size:.7rem;color:var(--muted)}.chg.up i{color:var(--good)}.chg.down i{color:var(--bad)}
+.src,.note{margin-top:7px;font-size:.8rem;color:var(--muted);line-height:1.45}
+.empty{padding:28px 0;color:var(--muted)}
+.wait{margin-top:12px;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.wait b{color:var(--ink);font-weight:600}
+</style>
+<main class="wrap" id="list"><noscript><p class="empty">Za prikaz lista potrebno je da u pregledaču bude uključen JavaScript.</p></noscript></main>
+
+<style>
+.how{margin-top:44px;padding-top:26px;padding-bottom:48px;border-top:2px solid var(--ink)}
+.how dl{margin:14px 0 0;display:grid;gap:14px;max-width:66ch}
+#o-sajtu{margin-top:36px;max-width:66ch}#o-sajtu p{margin-top:10px}
+.how dt{font-weight:700}.how dd{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+</style>
+<footer class="how wrap">
+  <h2>Kako čitati</h2>
+  <dl>
+    <div><dt>Prvo mesto nije uvek dobro</dt><dd>Rang je mesto Srbije na listi izvora. Uz svaki rang piše šta znači prvo mesto. Na listi smrtnosti od raka šesto mesto znači šestu najvišu smrtnost na svetu.</dd></div>
+    <div><dt>Trećine</dt><dd>Svaka lista se deli na tri jednaka dela. Povoljna trećina znači da Srbija stoji bolje od najmanje dve trećine rangiranih. Pokazatelji bez jasnog dobrog smera, kao što su broj stanovnika, fertilitet ili vojni izdaci, nemaju ocenu.</dd></div>
+    <div><dt>Tri nivoa izvora</dt><dd>Svaki red nosi oznaku. <b>Izdavač liste</b>: mesto je pročitano kod onoga ko listu sastavlja (FIFA, UNDP, WIPO). <b>Izračunat rang</b>: vrednosti su preuzete iz zvanične baze ili tabele (Svetska banka, MMF, OECD, Heritage), a mesto je izračunato poređenjem svih država i teritorija koje tamo imaju podatak. Prvo mesto je uvek najveća vrednost. <b>Institucija-posrednik</b>: mesto je preuzeto od institucije koja ga računa iz tuđih zvaničnih podataka, na primer WIPO u Globalnom indeksu inovacija. Vikipedija, vesti i sajtovi bez jasne metodologije se ne koriste. Liste koje još nisu pročitane ni na jedan od ova tri načina stoje na čekanju, bez broja.</dd></div>
+    <div hidden><dt>Odakle rang</dt><dd>Gde izvor sam objavljuje rang, prenet je njegov. Svetska banka, MMF i UN objavljuju samo vrednosti, pa je rang dobijen poređenjem država i uz izvor je naveden sajt koji ga je izračunao.</dd></div>
+    <div><dt>Samo trenutne rang liste</dt><dd>Upisano je trenutno mesto na rang listi, a ne plasman na pojedinačnom takmičenju. Sport bez zvanične svetske rang liste nema svoj red.</dd></div>
+    <div><dt>Nulta tačka</dt><dd>Stanje na dan 1. januara 2027. je nulta tačka. Od tada uz svaki red stoji pomak u odnosu na taj dan, a na vrhu zbir napretka i nazadovanja. Lista dodata kasnije dobija nultu tačku na dan kada je dodata.</dd></div>
+    <div><dt>Liste se ne sabiraju</dt><dd>Liste imaju različit broj država, različite godine i metodologije. Skala na vrhu pokazuje raspored, a ne prosečnu ocenu države.</dd></div>
+    <div><dt>Koliko su podaci sveži</dt><dd>Sportske liste se menjaju više puta godišnje, većina indeksa jednom godišnje, e-uprava na dve, a PISA na tri godine. Neki podaci su stariji jer novijih uporedivih nema. Uz svaki red stoji izdanje ili godina na koju se podatak odnosi.</dd></div>
+  </dl>
+  <!-- O SAJTU: upiši tekst i kontakt vlasnika, pa obriši reč hidden iz sledećeg reda. -->
+  <section id="o-sajtu" hidden>
+    <h2>O sajtu</h2>
+    <p>TEKST VLASNIKA</p>
+    <p>Kontakt: <a href="mailto:IMEJL">IMEJL</a></p>
+  </section>
+</footer>
+
+<script>
+(async () => {
+let P;
+try {
+  const r = await fetch('/podaci.json');
+  if (!r.ok) throw new Error('podaci.json: ' + r.status);
+  P = await r.json();
+} catch (e) {
+  console.error(e);
+  document.getElementById('list').innerHTML = '<p class="empty">Podaci trenutno ne mogu da se učitaju. Osveži stranicu ili pokušaj ponovo malo kasnije.</p>';
+  return;
+}
+const D = P.liste, META = P.meta;
+const ALL = D.length, HOLD = D.filter(d => d.hold); // na čekanju: nije pročitano direktno kod izdavača
+for (let i = D.length - 1; i >= 0; i--) if (D[i].hold) D.splice(i, 1);
+const CATS = [['sve','Sve'],['ekonomija','Ekonomija'],['finansije','Berza i finansije'],['resursi','Resursi i proizvodnja'],['drustvo','Društvo i institucije'],['bezbednost','Bezbednost'],['demografija','Demografija'],['zdravlje','Zdravlje'],['znanje','Obrazovanje i nauka'],['it','IT i digitalno'],['infrastruktura','Infrastruktura'],['sport','Sport'],['ugled','Ugled u svetu'],['sredina','Životna sredina i energija']];
+const ST = {good:'Povoljna trećina', mid:'Sredina liste', bad:'Nepovoljna trećina', none:'Bez ocene'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fold = s => s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const mesta = n => (n % 10 === 1 && n % 100 !== 11) ? 'mesto' : 'mesta';
+const fmt = n => n.toLocaleString('sr-Latn');
+const odLista = n => (n % 10 >= 1 && n % 10 <= 4 && (n % 100 < 11 || n % 100 > 14)) ? 'liste' : 'lista'; // posle predloga „od“
+const catName = id => CATS.find(c => c[0] === id)[1];
+const rk = d => d.rankLabel || d.rank + '.';
+const TIER = {izd:'Izdavač liste', calc:'Izračunat rang', via:'Institucija-posrednik'};
+const tierOf = d => d.tier || 'izd';
+const note = d => [d.note, d.tier === 'calc' && `Mesto je izračunato iz zvaničnih podataka. Broj upoređenih država i teritorija: ${fmt(d.total)}.`, !d.total && !d.plain && 'Izvor ne navodi ukupan broj rangiranih, pa red nema skalu.'].filter(Boolean).join(' ');
+
+// Položaj na listi (0 = prvo mesto) i povoljnost (1 = najpovoljniji kraj).
+for (const d of D) {
+  d.pos = d.total ? (d.rank - 1) / (d.total - 1) : null;
+  d.fav = (d.pos == null || d.better === 'neutral') ? null : (d.better === 'top' ? 1 - d.pos : d.pos);
+  d.st = d.fav == null ? 'none' : d.fav >= 2/3 ? 'good' : d.fav >= 1/3 ? 'mid' : 'bad';
+  // Pomak od nulte tačke: move > 0 znači bliže prvom mestu; gain > 0 znači napredak.
+  d.move = (META.frozen && d.base != null) ? d.base - d.rank : null;
+  d.gain = (d.move == null || d.better === 'neutral') ? null : (d.better === 'top' ? d.move : -d.move);
+}
+
+const state = {q:'', sort:'oblast', cat:'sve'};
+
+function change(d) {
+  if (d.prev == null) return '';
+  const diff = d.prev - d.rank; // > 0: bliže prvom mestu
+  const when = d.prevWhen ? 'nego ' + d.prevWhen : 'nego u prethodnom izdanju';
+  if (!diff) return '<span class="chg">Isto mesto kao u prethodnom izdanju</span>';
+  const better = d.better === 'neutral' ? null : (d.better === 'top') === (diff > 0);
+  const txt = d.prevLabel ? 'Prethodno izdanje: ' + d.prevLabel
+    : Math.abs(diff) + ' ' + mesta(Math.abs(diff)) + (diff > 0 ? ' bliže vrhu ' : ' dalje od vrha ') + when;
+  return `<span class="chg${better == null ? '' : better ? ' up' : ' down'}"><i aria-hidden="true">${diff > 0 ? '▲' : '▼'}</i>${esc(txt)}</span>`;
+}
+
+function sinceBase(d) {
+  if (d.move == null) return '';
+  const lab = (d.baseLabel || d.base + '.') + (d.baseDate ? ', ' + d.baseDate : '');
+  if (!d.move) return `<span class="chg">Od nulte tačke (${esc(lab)}) bez promene</span>`;
+  const n = Math.abs(d.move), cls = d.gain == null ? '' : d.gain > 0 ? ' up' : ' down';
+  return `<span class="chg${cls}"><i aria-hidden="true">${d.move > 0 ? '▲' : '▼'}</i>Od nulte tačke (${esc(lab)}): ${n} ${mesta(n)} ${d.move > 0 ? 'bliže vrhu' : 'dalje od vrha'}</span>`;
+}
+
+function row(d) {
+  const scale = d.pos == null ? '' :
+    `<div class="track" aria-hidden="true"><i style="left:${(d.pos * 100).toFixed(1)}%"></i></div>
+     <div class="ends" aria-hidden="true"><span>1.</span><span>${fmt(d.total)}.</span></div>`;
+  const pill = d.total ? `<span class="pill"><i class="dot ${d.st}" aria-hidden="true"></i>${ST[d.st]}</span>` : '';
+  return `<li class="row ${d.st}" id="r-${d.id}">
+    <div class="rk"><b class="num${d.rankLabel ? ' long' : ''}">${rk(d)}</b>${d.total ? `<span>od ${fmt(d.total)}</span>` : ''}</div>
+    <div>
+      <h4>${esc(d.name)}</h4>
+      ${d.value ? `<p class="val">${esc(d.value)}</p>` : ''}
+      ${scale}
+      <p class="tags">${pill}<span class="tier">${TIER[tierOf(d)]}</span>${sinceBase(d)}${change(d)}</p>
+      <p class="src">Prvo mesto: ${esc(d.top)}. ${d.tier === 'calc' ? 'Podaci' : d.tier === 'via' ? 'Rang' : 'Izvor'}: <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.source)}</a>, ${esc(d.when)}${d.data ? ' Podaci: ' + esc(d.data) + '.' : ''}</p>
+      ${note(d) ? `<p class="note">${esc(note(d))}</p>` : ''}
+    </div>
+  </li>`;
+}
+
+function view() {
+  const q = fold(state.q.trim());
+  let L = D.filter(d => (state.cat === 'sve' || d.cat === state.cat) && (!state.tier || state.tier === 'svi' || tierOf(d) === state.tier) &&
+    (!q || fold(d.name + ' ' + d.source + ' ' + catName(d.cat)).includes(q)));
+  let html = '';
+  if (state.sort === 'oblast') {
+    for (const [id, name] of CATS.slice(1)) {
+      const G = L.filter(d => d.cat === id);
+      const W = (q || (state.tier && state.tier !== 'svi')) ? [] : HOLD.filter(d => d.cat === id && (state.cat === 'sve' || state.cat === id));
+      if (G.length || W.length) html += `<div class="grp"><h3>${name}</h3><span>${G.length} ${G.length % 10 === 1 && G.length !== 11 ? 'lista' : (G.length % 10 >= 2 && G.length % 10 <= 4 && (G.length < 12 || G.length > 14) ? 'liste' : 'lista')}</span></div><ol>${G.map(row).join('')}</ol>${W.length ? `<p class="wait"><b>Na čekanju (${W.length}):</b> ${W.map(d => esc(d.name) + ' (' + esc(d.ceka || d.source) + ')').join('; ')}.</p>` : ''}`;
+    }
+  } else {
+    const k = (state.sort === 'napredak' || state.sort === 'pad') ? 'gain' : 'fav';
+    const s = (state.sort === 'najbolji' || state.sort === 'napredak') ? -1 : 1;
+    L = L.slice().sort((a, b) => (a[k] == null) - (b[k] == null) || s * (a[k] - b[k]));
+    html = `<ol>${L.map(row).join('')}</ol>`;
+  }
+  $('list').innerHTML = L.length ? html : '<p class="empty">Nema liste za taj pojam. Obriši pretragu ili izaberi drugu oblast.</p>';
+  $('count').textContent = `Prikazano ${L.length} od ${D.length} ${odLista(D.length)}. Na čekanju: ${HOLD.length}.`;
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.cat === state.cat);
+  $('q').value = state.q; $('sort').value = state.sort;
+}
+
+function go(id) {
+  state.cat = 'sve'; state.q = '';
+  if (location.hash.length > 1) { try { location.hash = ''; } catch (e) {} }
+  view();
+  const el = $('r-' + id);
+  if (!el) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800);
+}
+
+function summary() {
+  if (META.frozen) {
+    const B = D.filter(d => d.gain != null), up = B.filter(d => d.gain > 0).length, down = B.filter(d => d.gain < 0).length;
+    $('base-note').textContent = `Od nulte tačke, ${META.baseline} Napredak: ${up}. Nazadovanje: ${down}. Bez promene: ${B.length - up - down}.`;
+  }
+  const S = D.filter(d => d.fav != null);
+  const n = {good:0, mid:0, bad:0};
+  for (const d of S) n[d.st]++;
+  $('n-good').textContent = n.good; $('n-mid').textContent = n.mid; $('n-bad').textContent = n.bad;
+  $('lede').textContent = `Od ${S.length} ${odLista(S.length)} sa jasnim smerom, u povoljnoj trećini je ${n.good}, u sredini ${n.mid}, a u nepovoljnoj trećini ${n.bad}. Uz svaki rang stoje izvor i datum.`;
+  const strip = $('strip');
+  strip.setAttribute('role', 'img');
+  strip.setAttribute('aria-label', `Raspored ${S.length} lista po povoljnosti plasmana: ${n.bad} u nepovoljnoj trećini, ${n.mid} u sredini, ${n.good} u povoljnoj trećini. Sve vrednosti su u listi ispod.`);
+  strip.innerHTML = S.map(d => `<button type="button" class="tk" tabindex="-1" data-id="${d.id}" style="left:${(d.fav * 100).toFixed(2)}%" aria-label="${esc(d.name)}"></button>`).join('');
+  const pick = id => {
+    const d = D.find(x => x.id === id);
+    for (const t of strip.children) t.classList.toggle('on', t.dataset.id === id);
+    $('pick').innerHTML = `<b>${esc(d.name)}</b>: ${rk(d)} mesto od ${fmt(d.total)}, ${ST[d.st].toLowerCase()}. <button type="button" data-go="${d.id}">Prikaži u listi</button>`;
+  };
+  strip.addEventListener('pointerover', e => e.target.dataset.id && pick(e.target.dataset.id));
+  strip.addEventListener('click', e => e.target.dataset.id && pick(e.target.dataset.id));
+  const byFav = S.slice().sort((a, b) => b.fav - a.fav);
+  const li = d => `<li><button type="button" data-go="${d.id}"><b class="num">${rk(d)}</b><span>${esc(d.name)}<em>Prvo mesto: ${esc(d.top)}</em></span><small>od ${fmt(d.total)}</small></button></li>`;
+  $('best').innerHTML = byFav.slice(0, 5).map(li).join('');
+  $('worst').innerHTML = byFav.slice(-5).reverse().map(li).join('');
+}
+
+function start() {
+  if (META.provereno) $('provereno').textContent = `Izvori provereni ${META.provereno} Svaki red nosi oznaku izvora.`;
+  $('tier').addEventListener('change', e => { state.tier = e.target.value; view(); });
+  if (META.frozen) $('sort').insertAdjacentHTML('beforeend', '<option value="napredak">Najveći napredak od nulte tačke</option><option value="pad">Najveći pad od nulte tačke</option>');
+  const fromHash = () => { const h = location.hash.slice(1); return CATS.some(c => c[0] === h) ? h : 'sve'; };
+  state.cat = fromHash();
+  $('chips').innerHTML = CATS.map(([id, name]) => `<button type="button" data-cat="${id}" aria-pressed="false">${name}</button>`).join('');
+  $('chips').addEventListener('click', e => {
+    const id = e.target.dataset.cat; if (!id) return;
+    state.cat = id;
+    try { location.hash = id === 'sve' ? '' : id; } catch (err) {}
+    view();
+  });
+  addEventListener('hashchange', () => { state.cat = fromHash(); view(); });
+  $('q').addEventListener('input', e => { state.q = e.target.value; const p = e.target.selectionStart; view(); e.target.setSelectionRange?.(p, p); });
+  $('sort').addEventListener('change', e => { state.sort = e.target.value; view(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  summary(); view();
+}
+start();
+})();
+</script>
+<!-- Brojač poseta bez kolačića -->
+<script data-goatcounter="https://tufa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
