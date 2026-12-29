@@ -1,22 +1,31 @@
 # Gde je Srbija?
 
-Sajt [gdejesrbija.rs](https://gdejesrbija.rs). Svaka izmena u grani `main` se proverava i sama objavljuje na cPanelu.
+Sajt [gdejesrbija.rs](https://gdejesrbija.rs). Svaka izmena u grani `main` se proverava i sama izlazi na sajt za nekoliko minuta.
 
 | Putanja | Čemu služi |
 | --- | --- |
 | `site/` | sve što ide na sajt |
 | `site/podaci.json` | liste i rangovi; jedini fajl koji se menja svake nedelje |
 | `nulta-tacka.json` | početni rangovi od 1. 1. 2027; nastaje kada se upiše nulta tačka |
-| `scripts/` | provera, nulta tačka i objava |
+| `scripts/` | provera i nulta tačka |
 
-## Prvo podešavanje
+## Kako radi objava
 
-1. U cPanelu otvori **Manage API Tokens** i napravi token. Zapiši datum isteka. Token daje pristup celom cPanel nalogu, pa ga upisuj samo u GitHub Secrets.
-2. Na GitHub-u otvori **Settings → Secrets and variables → Actions** i dodaj:
-   - secret `CPANEL_USER`: korisničko ime za cPanel
-   - secret `CPANEL_TOKEN`: token iz prvog koraka
-   - variable `CPANEL_DIR`: samo ako folder sajta nije `public_html`
-3. Otvori **Actions → Provera i objava → Run workflow**.
+1. Izmena u `main` prolazi proveru.
+2. GitHub prebacuje folder `site/` na granu `objava`. Tu granu ne menjaj ručno.
+3. cPanel svakih 5 minuta preuzima granu `objava` u `public_html`.
+
+GitHub ne šalje fajlove direktno na cPanel, jer ga zaštita hostinga povremeno zaustavlja.
+
+### Podešavanje u cPanelu
+
+**Cron Jobs → Add New Cron Job**, izbor **Once Per Five Minutes**, komanda:
+
+```
+f=$HOME/.gdejesrbija.tgz; curl -fsSL -o $f https://github.com/ilijatufegdzic1-creator/gdejesrbija/archive/refs/heads/objava.tar.gz && tar tzf $f >/dev/null && tar xzf $f --strip-components=1 -C $HOME/public_html
+```
+
+Posle prenosa repozitorijuma na drugi nalog upiši novu adresu. Fajl obrisan iz `site/` ostaje na serveru dok se ne obriše i u cPanelu.
 
 ## Sedmično ažuriranje
 

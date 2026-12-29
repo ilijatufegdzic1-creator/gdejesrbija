@@ -1,9 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { PODACI, STRANICA, citaj, oblasti, proveri, upisiNultu, uTekst } from './podaci.mjs';
-import { fajlovi, grupe, posalji } from './objavi.mjs';
 
 const K = oblasti(readFileSync(STRANICA, 'utf8'));
 // Polazni podaci bez nulte tačke, da testovi važe i posle 1. januara.
@@ -47,26 +45,3 @@ test('nulta tačka: upis, zaštita i nova lista', () => {
 });
 
 test('zapis ne menja podatke', () => assert.deepEqual(JSON.parse(uTekst(cisto())), cisto()));
-
-test('objava šalje sve fajlove, a stranicu poslednju', async t => {
-  const poslato = []; let odgovor = null;
-  const s = createServer(async (q, r) => {
-    const u = new URL(q.url, 'http://x');
-    const f = await new Response(q, { headers: { 'content-type': q.headers['content-type'] } }).formData();
-    if (odgovor) return r.end(odgovor);
-    if (q.headers.authorization !== 'cpanel ana:tajna') return r.end('<html>login</html>');
-    const imena = [...f.values()].map(x => x.name);
-    poslato.push(...imena.map(i => u.searchParams.get('dir') + '/' + i));
-    r.end(JSON.stringify({ result: { status: 1, data: { succeeded: imena.length, failed: 0, uploads: imena.map(file => ({ file, status: 1 })) } } }));
-  }).listen(0, '127.0.0.1');
-  t.after(() => s.close());
-  await new Promise(z => s.once('listening', z));
-  const p = { osnova: `http://127.0.0.1:${s.address().port}`, korisnik: 'ana', token: 'tajna', folder: 'public_html' };
-  await posalji(p);
-  assert.deepEqual([...poslato].sort(), fajlovi().map(f => 'public_html/' + f).sort());
-  assert.ok(poslato.includes('public_html/.htaccess') && poslato.includes('public_html/fonts/fontovi.css'));
-  assert.ok(grupe(fajlovi()).at(-1).includes('index.html'));
-  await assert.rejects(posalji({ ...p, token: 'pogresan' }), /prijavu/);
-  odgovor = JSON.stringify({ result: { status: 1, data: { succeeded: 0, failed: 1, uploads: [{ file: 'a', status: 0, reason: 'disk pun' }] } } });
-  await assert.rejects(posalji(p), /disk pun/);
-});
