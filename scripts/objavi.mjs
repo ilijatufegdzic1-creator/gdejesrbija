@@ -31,7 +31,9 @@ export async function posalji({ osnova, korisnik, token, folder, koren = SITE })
     });
     const tekst = await r.text();
     let j; try { j = JSON.parse(tekst); } catch {
-      throw new Error(`cPanel nije prihvatio prijavu ili adresu (HTTP ${r.status}). Proveri CPANEL_USER i CPANEL_TOKEN.`);
+      // Umesto odgovora je stigla web stranica: prijava nije prošla ili je zaštita hostinga zaustavila zahtev.
+      const naslov = tekst.match(/<title[^>]*>([^<]*)/i)?.[1].trim() || 'bez naslova';
+      throw new Error(`cPanel nije prihvatio prijavu ili adresu (HTTP ${r.status}, ${r.headers.get('content-type')}, server: ${r.headers.get('server')}, stranica: "${naslov}", ${tekst.length} znakova).`);
     }
     const x = j.result ?? j, lose = (x.data?.uploads || []).filter(u => !u.status);
     if (!r.ok || !x.status || x.data?.failed || lose.length || x.data?.succeeded !== g.length)
