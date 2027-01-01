@@ -1,0 +1,419 @@
+{
+ "bdp": {
+  "base": 75
+ },
+ "bdp-pc": {
+  "base": 75
+ },
+ "bdp-ppp": {
+  "base": 74
+ },
+ "rast": {
+  "base": 137
+ },
+ "dug-bdp": {
+  "base": 123
+ },
+ "inflacija": {
+  "base": 57
+ },
+ "nezaposlenost": {
+  "base": 56
+ },
+ "sdi": {
+  "base": 18
+ },
+ "hdi": {
+  "base": 64
+ },
+ "korupcija": {
+  "base": 116
+ },
+ "mediji": {
+  "base": 104
+ },
+ "demokratija-vdem": {
+  "base": 112
+ },
+ "pravo": {
+  "base": 95
+ },
+ "mir": {
+  "base": 70
+ },
+ "sreca": {
+  "base": 30
+ },
+ "stanovnistvo": {
+  "base": 109
+ },
+ "promena-stanovnistva": {
+  "base": 201
+ },
+ "fertilitet": {
+  "base": 131
+ },
+ "smrtnost": {
+  "base": 3
+ },
+ "zivotni-vek": {
+  "base": 100
+ },
+ "duvan": {
+  "base": 4
+ },
+ "pisa-matematika": {
+  "base": 50
+ },
+ "pisa-citanje": {
+  "base": 49
+ },
+ "pisa-nauke": {
+  "base": 54
+ },
+ "sangaj": {
+  "base": 501,
+  "baseLabel": "501–600"
+ },
+ "inovacije": {
+  "base": 56
+ },
+ "e-uprava": {
+  "base": 22
+ },
+ "fudbal-m": {
+  "base": 46
+ },
+ "fudbal-z": {
+  "base": 36
+ },
+ "kosarka-m": {
+  "base": 4
+ },
+ "kosarka-z": {
+  "base": 15
+ },
+ "odbojka-z": {
+  "base": 9
+ },
+ "odbojka-m": {
+  "base": 18
+ },
+ "vaterpolo-m": {
+  "base": 6
+ },
+ "meka-moc": {
+  "base": 72
+ },
+ "pasos": {
+  "base": 33
+ },
+ "vazduh": {
+  "base": 38
+ },
+ "epi": {
+  "base": 69
+ },
+ "izvoz-robe": {
+  "base": 65
+ },
+ "rezerve": {
+  "base": 54
+ },
+ "tekuci-racun": {
+  "base": 139
+ },
+ "investicije": {
+  "base": 53
+ },
+ "nejednakost": {
+  "base": 79
+ },
+ "ubistva": {
+  "base": 48
+ },
+ "saobracaj": {
+  "base": 146
+ },
+ "kriminal": {
+  "base": 47
+ },
+ "otpornost": {
+  "base": 91
+ },
+ "vojna-snaga": {
+  "base": 63
+ },
+ "vojni-izdaci": {
+  "base": 32
+ },
+ "stari": {
+  "base": 13
+ },
+ "migracije": {
+  "base": 160
+ },
+ "smrtnost-dece": {
+  "base": 152
+ },
+ "materinska-smrtnost": {
+  "base": 145
+ },
+ "dijabetes": {
+  "base": 72
+ },
+ "alkohol": {
+  "base": 50
+ },
+ "lekari": {
+  "base": 57
+ },
+ "zdravstvo-izdaci": {
+  "base": 64
+ },
+ "engleski": {
+  "base": 22
+ },
+ "internet": {
+  "base": 71
+ },
+ "uefa": {
+  "base": 29
+ },
+ "kosarka-ml-m": {
+  "base": 6
+ },
+ "kosarka-ml-z": {
+  "base": 9
+ },
+ "obnovljiva-struja": {
+  "base": 82
+ },
+ "fosilna-goriva": {
+  "base": 53
+ },
+ "rejting-sp": {
+  "base": 10,
+  "baseLabel": "BBB−"
+ },
+ "sloboda-investiranja": {
+  "base": 24
+ },
+ "drzavna-potrosnja": {
+  "base": 41
+ },
+ "uvoz-robe": {
+  "base": 63
+ },
+ "izvoz-bdp": {
+  "base": 39
+ },
+ "bnd-ppp": {
+  "base": 71
+ },
+ "sdi-odliv": {
+  "base": 50
+ },
+ "industrija": {
+  "base": 105
+ },
+ "poljoprivreda": {
+  "base": 113
+ },
+ "usluge": {
+  "base": 73
+ },
+ "poresko-opterecenje": {
+  "base": 38
+ },
+ "fiskalno-zdravlje": {
+  "base": 36
+ },
+ "sloboda-poslovanja": {
+  "base": 49
+ },
+ "integritet-vlasti": {
+  "base": 110
+ },
+ "efikasnost-sudstva": {
+  "base": 80
+ },
+ "imovinska-prava": {
+  "base": 72
+ },
+ "qs": {
+  "base": 801,
+  "baseLabel": "801–850"
+ },
+ "gras-metalurgija": {
+  "base": 76,
+  "baseLabel": "76–100"
+ },
+ "gras-hrana": {
+  "base": 101,
+  "baseLabel": "101–150"
+ },
+ "gras-veterina": {
+  "base": 101,
+  "baseLabel": "101–150"
+ },
+ "gras-matematika": {
+  "base": 151,
+  "baseLabel": "151–200"
+ },
+ "nri": {
+  "base": 47
+ },
+ "startap": {
+  "base": 58
+ },
+ "rak-pluca-oboljevanje": {
+  "base": 4
+ },
+ "iz-dzepa": {
+  "base": 53
+ },
+ "gradsko": {
+  "base": 118
+ },
+ "struja-po-stanovniku": {
+  "base": 43
+ },
+ "uvoz-energije": {
+  "base": 58
+ },
+ "fleg-rang": {
+  "base": 56
+ },
+ "tenis-atp": {
+  "base": 12
+ },
+ "rejting-fitch": {
+  "base": 11,
+  "baseLabel": "BB+"
+ },
+ "rejting-moodys": {
+  "base": 12,
+  "baseLabel": "Ba2"
+ },
+ "sdg": {
+  "base": 36
+ },
+ "lpi": {
+  "base": 73
+ },
+ "gii-infrastruktura": {
+  "base": 45
+ },
+ "rd": {
+  "base": 44
+ },
+ "istrazivaci": {
+  "base": 35
+ },
+ "visoko-obrazovanje": {
+  "base": 43
+ },
+ "stem": {
+  "base": 11
+ },
+ "izdaci-obrazovanje": {
+  "base": 94
+ },
+ "gii-ljudski-kapital": {
+  "base": 48
+ },
+ "gii-znanje": {
+  "base": 36
+ },
+ "izvoz-ikt": {
+  "base": 7
+ },
+ "ikt-pristup": {
+  "base": 65
+ },
+ "ikt-upotreba": {
+  "base": 53
+ },
+ "kredit-privatnom": {
+  "base": 91
+ },
+ "rizicni-kapital": {
+  "base": 98
+ },
+ "gii-trziste": {
+  "base": 74
+ },
+ "visokotehnoloski-izvoz": {
+  "base": 50
+ },
+ "gii-poslovanje": {
+  "base": 85
+ },
+ "gii-institucije": {
+  "base": 76
+ },
+ "gii-kreativnost": {
+  "base": 82
+ },
+ "budzet": {
+  "base": 87
+ },
+ "natalitet": {
+  "base": 169
+ },
+ "prirastaj": {
+  "base": 209
+ },
+ "kreveti": {
+  "base": 17
+ },
+ "vlada-efikasnost": {
+  "base": 75
+ },
+ "kvalitet-propisa": {
+  "base": 70
+ },
+ "vladavina-prava-sb": {
+  "base": 72
+ },
+ "onlajn-usluge": {
+  "base": 36
+ },
+ "produktivnost": {
+  "base": 14
+ },
+ "iso9001": {
+  "base": 8
+ },
+ "naucni-radovi": {
+  "base": 17
+ },
+ "patenti": {
+  "base": 62
+ },
+ "zaposleni-znanje": {
+  "base": 44
+ },
+ "ucenika-po-nastavniku": {
+  "base": 4
+ },
+ "trajanje-skolovanja": {
+  "base": 61
+ },
+ "github": {
+  "base": 36
+ },
+ "niskougljenicna": {
+  "base": 86
+ },
+ "energetska-efikasnost": {
+  "base": 85
+ },
+ "hronicne-bolesti": {
+  "base": 73
+ },
+ "ekonomske-slobode": {
+  "base": 62
+ }
+}
